@@ -45,11 +45,14 @@ final class Preferences {
     var terminal: String { didSet { save(terminal, "terminal") } }
     /// L'encoche devient une zone de survol : étagère, dossiers récents, espace disque.
     var showsNotch: Bool { didSet { save(showsNotch, "showsNotch") } }
+    /// La météo dans l’encoche. Elle demande la position approximative, arrondie à une dizaine de kilomètres.
+    var showsWeather: Bool { didSet { save(showsWeather, "showsWeather") } }
 
     private init() {
         let defaults = UserDefaults.standard
         defaults.register(defaults: [
             "foldersFirst": true, "showsFolderSizes": true, "showsGit": true, "terminal": "com.apple.Terminal",
+            "showsWeather": true,
         ])
         showsHidden = defaults.bool(forKey: "showsHidden")
         foldersFirst = defaults.bool(forKey: "foldersFirst")
@@ -58,6 +61,7 @@ final class Preferences {
         showsGit = defaults.bool(forKey: "showsGit")
         terminal = defaults.string(forKey: "terminal") ?? "com.apple.Terminal"
         showsNotch = defaults.bool(forKey: "showsNotch")
+        showsWeather = defaults.bool(forKey: "showsWeather")
     }
 
     private func save(_ value: Any, _ key: String) {
@@ -166,6 +170,9 @@ enum DiskAccess {
 
     private static let guarded = ["Desktop", "Documents", "Downloads", "Library", "Movies", "Music", "Pictures"]
         .map { PathTools.join(PathTools.home, $0) }
+
+    /// Dossiers à ne pas entrer lors d'une analyse complète : vide dès que l'accès complet est accordé.
+    static var protectedFolders: [String] { isComplete ? [] : guarded }
 
     static func canMeasure(_ item: FileItem) -> Bool {
         if isComplete { return true }

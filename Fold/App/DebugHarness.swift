@@ -155,6 +155,8 @@ enum DebugHarness {
         case "say": print(argument)
         case "notch": notch(argument)
         case "mapmove", "mapclick": mapEvent(command == "mapclick", numbers)
+        case "scan": DiskScanStore.shared.start()
+        case "meteo": NotchController.showSampleWeather(Forecast(temperature: 7, minimum: 3, maximum: 10, code: 61))
         case "focus": print("focus:", target?.firstResponder.map { String(describing: type(of: $0)) } ?? "aucun")
         default: print("commande inconnue :", command)
         }

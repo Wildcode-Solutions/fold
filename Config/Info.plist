@@ -30,6 +30,8 @@
 	<string>Fold affiche et range les fichiers de votre dossier Téléchargements.</string>
 	<key>NSRemovableVolumesUsageDescription</key>
 	<string>Fold affiche et range les fichiers de vos disques externes.</string>
+	<key>NSLocationUsageDescription</key>
+	<string>Fold utilise votre position approximative pour afficher la météo dans l’encoche.</string>
 	<key>NSNetworkVolumesUsageDescription</key>
 	<string>Fold affiche et range les fichiers de vos disques réseau.</string>
 	<key>NSFileProviderDomainUsageDescription</key>

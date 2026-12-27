@@ -59,6 +59,11 @@ struct SettingsView: View {
                     Text("Passez le pointeur sur l’encoche pour voir l’étagère, les dossiers récents et l’espace disque. Glissez-y des fichiers pour les poser sur l’étagère.")
                 }
                 .disabled(!hasNotch)
+                Toggle(isOn: $preferences.showsWeather) {
+                    Text("Météo dans l’encoche")
+                    Text("Température et prévisions du jour. Fold demande votre position, arrondie à une dizaine de kilomètres, et l’envoie à Open-Meteo.")
+                }
+                .disabled(!hasNotch || !preferences.showsNotch)
                 if !hasNotch {
                     Text("Cet écran n’a pas d’encoche.")
                         .foregroundStyle(.secondary)

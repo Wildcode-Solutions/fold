@@ -10,10 +10,10 @@ import SwiftUI
 final class NotchController {
     static let shared = NotchController()
 
-    /// Largeur de la zone ouverte, centrée sous l'encoche.
-    private static let openWidth: CGFloat = 600
-    /// Hauteur du contenu, sous l'encoche.
-    private static let contentHeight: CGFloat = 150
+    /// Largeur de la zone ouverte, centrée sous l'encoche : plus large quand la météo a sa colonne.
+    private static var openWidth: CGFloat { Preferences.shared.showsWeather ? 720 : 560 }
+    /// Hauteur du contenu, sous l'encoche, marge du haut comprise.
+    private static let contentHeight: CGFloat = 170
     /// Un passage rapide du pointeur ne doit pas ouvrir la zone.
     private static let openDelay: Duration = .milliseconds(120)
     /// Le temps de revenir dans la zone, sans qu'elle se referme.
@@ -185,6 +185,13 @@ final class NotchController {
     static func newWindow() {
         (NSApp.delegate as? AppDelegate)?.newWindow(nil)
     }
+
+    #if DEBUG
+    /// Pour le harnais de test : la colonne météo affiche une prévision d'exemple.
+    static func showSampleWeather(_ forecast: Forecast) {
+        shared.model.weather.showSample(forecast)
+    }
+    #endif
 }
 
 /// La fenêtre de l'encoche. Elle ne prend jamais le clavier, et peut recouvrir la barre des menus.
@@ -250,11 +257,13 @@ final class NotchModel {
     var notchHeight: CGFloat = 38
     var recents: [String] = []
     var volume: VolumeUsage?
+    let weather = WeatherModel()
 
-    /// Relu à chaque ouverture : les dossiers récents et l'espace disque sont toujours à jour.
+    /// Relu à chaque ouverture : les dossiers récents, l'espace disque et la météo sont toujours à jour.
     func refresh() {
         Shelf.shared.prune()
         recents = Array(Visits.shared.history.ranked().lazy.filter { PathTools.isDirectory($0) }.prefix(4))
         volume = VolumeUsage.of("/")
+        weather.refreshIfNeeded()
     }
 }

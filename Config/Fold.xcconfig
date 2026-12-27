@@ -1,3 +1,5 @@
 // Réglages de compilation partagés par tous les contributeurs.
 // Les réglages personnels, comme l'identifiant d'équipe Apple, vont dans Signing.xcconfig (ignoré par git).
 #include? "Signing.xcconfig"
+// Droits de l'app signée : la localisation, pour la météo de l'encoche.
+CODE_SIGN_ENTITLEMENTS = Config/Fold.entitlements

@@ -15,8 +15,13 @@ struct NotchView: View {
                     ShelfColumn(isTargeted: model.isDropTargeted)
                     RecentsColumn(paths: model.recents)
                     DiskColumn(volume: model.volume)
+                    if Preferences.shared.showsWeather {
+                        WeatherColumn(weather: model.weather)
+                    }
                 }
                 .padding(.horizontal, 18)
+                // Le contenu descend sous l'encoche, pour ne pas la coller.
+                .padding(.top, 12)
                 .padding(.bottom, 14)
                 .transition(.opacity)
             }
@@ -49,7 +54,7 @@ private struct NotchColumn<Content: View>: View {
             content
             Spacer(minLength: 0)
         }
-        .frame(width: 172, alignment: .topLeading)
+        .frame(width: 160, alignment: .topLeading)
         .frame(maxHeight: .infinity, alignment: .top)
     }
 }
@@ -198,6 +203,52 @@ private struct NotchButton: View {
         }
         .buttonStyle(.plain)
         .onHover { isHovered = $0 }
+    }
+}
+
+/// La météo du lieu : la température actuelle, puis le minimum et le maximum du jour.
+private struct WeatherColumn: View {
+    let weather: WeatherModel
+
+    var body: some View {
+        NotchColumn(title: "Météo", symbol: "cloud.sun") {
+            switch weather.state {
+            case .loaded(let forecast):
+                HStack(spacing: 8) {
+                    Image(systemName: forecast.symbol)
+                        .symbolRenderingMode(.multicolor)
+                        .font(.system(size: 24))
+                    Text("\(forecast.temperature) °")
+                        .font(.system(size: 24, weight: .semibold))
+                        .monospacedDigit()
+                }
+                Text(forecast.condition)
+                    .font(.system(size: 12))
+                    .lineLimit(1)
+                Text("Min \(forecast.minimum) ° · Max \(forecast.maximum) °")
+                    .font(.system(size: 11))
+                    .foregroundStyle(.secondary)
+                    .monospacedDigit()
+                    .lineLimit(1)
+            case .idle, .loading:
+                Text("Chargement…")
+                    .font(.system(size: 12))
+                    .foregroundStyle(.secondary)
+                    .padding(.leading, 6)
+            case .denied:
+                Text("Position non autorisée")
+                    .font(.system(size: 12))
+                    .foregroundStyle(.secondary)
+                    .padding(.leading, 6)
+                NotchButton(title: "Réglages", symbol: "gearshape", action: WeatherModel.openLocationSettings)
+            case .unavailable(let message):
+                Text(message)
+                    .font(.system(size: 12))
+                    .foregroundStyle(.secondary)
+                    .padding(.leading, 6)
+                NotchButton(title: "Réessayer", symbol: "arrow.clockwise") { weather.refreshIfNeeded() }
+            }
+        }
     }
 }
 

@@ -9,8 +9,9 @@ Swift 6, AppKit pour les fichiers, SwiftUI pour les surfaces flottantes. Aucune 
 - **Taper filtre.** Tapez n'importe où dans un dossier : la liste se resserre aussitôt. La pastille du bas étend la recherche aux sous-dossiers, puis au contenu des fichiers.
 - **Une palette pour tout, ⌘K.** Dossiers récents, applications, commandes et fichiers du Mac, au même endroit. Avec ⌘L, elle devient un champ de chemin qui se complète tout seul.
 - **La taille des dossiers**, calculée en arrière-plan et triable.
-- **La carte du disque, ⇧⌘U.** Chaque élément occupe une surface proportionnelle à sa taille. Un clic entre dans un dossier, Supprimer remonte, Retour ouvre l'élément dans Fold.
-- **L'encoche, en option.** Passez le pointeur sur l'encoche pour voir l'étagère, les dossiers récents et l'espace disque ; on peut aussi y glisser des fichiers. Réglages › Encoche.
+- **La carte du disque, ⇧⌘U.** Chaque élément occupe une surface proportionnelle à sa taille. Un clic entre dans un dossier, Supprimer remonte, Retour ouvre l'élément dans Fold. Les éléments trop petits pour que la carte affiche leur nom sont listés sous elle : tous les éléments du dossier apparaissent.
+- **L'analyse complète.** « Analyser le disque » parcourt tout le disque de démarrage et dessine les dossiers les uns dans les autres, jusqu'aux fichiers. Les petits fichiers d'un dossier sont réunis en un seul bloc, pour que les totaux restent exacts. Les dossiers protégés par macOS ne sont pas lus tant que Fold n'a pas l'accès complet au disque, et le bouton « Accorder l’accès au disque… » y mène.
+- **L'encoche, en option.** Passez le pointeur sur l'encoche pour voir l'étagère, les dossiers récents, l'espace disque et la météo ; on peut aussi y glisser des fichiers. Réglages › Encoche. La météo utilise votre position approximative, arrondie à une dizaine de kilomètres, et l'envoie à [Open-Meteo](https://open-meteo.com) ; elle se coupe dans les réglages.
 - **Couper et coller de vrais fichiers**, avec ⌘X et ⌘V.
 - **Double panneau, ⌘P.** ⇧⌘C copie et ⇧⌘V déplace vers l'autre côté.
 - **Une étagère, ⌘S,** où poser des fichiers pris à plusieurs endroits avant de les ranger d'un coup.
