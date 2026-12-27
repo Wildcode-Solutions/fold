@@ -1,0 +1,4 @@
+// Copiez ce fichier en Signing.xcconfig (ignoré par git), puis renseignez l'identifiant
+// de votre équipe Apple Developer : Xcode › Réglages › Comptes, ou le champ Team de la cible.
+// Sans identifiant, compilez avec CODE_SIGNING_ALLOWED=NO.
+DEVELOPMENT_TEAM =

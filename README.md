@@ -54,14 +54,25 @@ open build/Build/Products/Release/Fold.app
 
 macOS demande une autorisation à la première visite de Bureau, Documents ou Téléchargements. Pour les donner toutes d'un coup, et voir la corbeille : Réglages Système › Confidentialité et sécurité › Accès complet au disque.
 
+### Signature
+
+Sans identifiant d'équipe, la compilation s'arrête avec « Signing for "Fold" requires a development team », dans Xcode comme en ligne de commande. Deux solutions :
+
+- avec votre compte Apple Developer : `cp Config/Signing.example.xcconfig Config/Signing.xcconfig`, puis renseignez `DEVELOPMENT_TEAM` dans ce fichier. Il est ignoré par git ;
+- sans compte : ajoutez `CODE_SIGNING_ALLOWED=NO` à la commande `xcodebuild`.
+
 ## Organisation
 
 - `FoldCore/` : tout ce qui n'a pas d'interface. Lecture des dossiers, tri, recherche, opérations sur les fichiers, archives, Git. C'est la partie testée.
 - `Fold/` : l'application. `Pane` pour un panneau de fichiers, `Window` pour les onglets et la fenêtre, `Overlay` pour la palette et l'étagère, `Operations`, `Inspector`, `Sidebar`, `Settings`.
-- `Fold/App/DebugHarness.swift` : pilote l'application par un petit script pour les essais. Absent de la version finale.
+- `Fold/App/DebugHarness.swift` : pilote l'application par un petit script pour les essais. Compilé seulement en Debug (`#if DEBUG`), il n'est pas dans l'application Release.
 
 ```sh
 swift test --package-path FoldCore
 ```
 
 Les essais travaillent dans des dossiers jetables, avec leur propre corbeille. `FOLD_TEST_VOLUME=/Volumes/X` ajoute ceux qui copient d'un disque à l'autre.
+
+## Licence
+
+Fold est distribué sous licence MIT. Voir le fichier `LICENSE`.
