@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>fr</string>
+	</array>
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Dossier</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>public.folder</string>
+				<string>public.volume</string>
+			</array>
+		</dict>
+	</array>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>Fold affiche et range les fichiers de votre Bureau.</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>Fold affiche et range les fichiers de votre dossier Documents.</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>Fold affiche et range les fichiers de votre dossier Téléchargements.</string>
+	<key>NSRemovableVolumesUsageDescription</key>
+	<string>Fold affiche et range les fichiers de vos disques externes.</string>
+	<key>NSNetworkVolumesUsageDescription</key>
+	<string>Fold affiche et range les fichiers de vos disques réseau.</string>
+	<key>NSFileProviderDomainUsageDescription</key>
+	<string>Fold affiche et range les fichiers de vos espaces en ligne.</string>
+</dict>
+</plist>

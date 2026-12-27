@@ -1,0 +1,67 @@
+# Fold
+
+Un explorateur de fichiers pour macOS, natif, rapide et épuré. Il fait ce que fait le Finder, et ce qui lui manque.
+
+Swift 6, AppKit pour les fichiers, SwiftUI pour les surfaces flottantes. Aucune dépendance. macOS 26 ou plus récent.
+
+## Ce que Fold apporte
+
+- **Taper filtre.** Tapez n'importe où dans un dossier : la liste se resserre aussitôt. La pastille du bas étend la recherche aux sous-dossiers, puis au contenu des fichiers.
+- **Une palette pour tout, ⌘K.** Dossiers récents, applications, commandes et fichiers du Mac, au même endroit. Avec ⌘L, elle devient un champ de chemin qui se complète tout seul.
+- **La taille des dossiers**, calculée en arrière-plan et triable.
+- **La carte du disque, ⇧⌘U.** Chaque élément occupe une surface proportionnelle à sa taille. Un clic entre dans un dossier, Supprimer remonte, Retour ouvre l'élément dans Fold.
+- **L'encoche, en option.** Passez le pointeur sur l'encoche pour voir l'étagère, les dossiers récents et l'espace disque ; on peut aussi y glisser des fichiers. Réglages › Encoche.
+- **Couper et coller de vrais fichiers**, avec ⌘X et ⌘V.
+- **Double panneau, ⌘P.** ⇧⌘C copie et ⇧⌘V déplace vers l'autre côté.
+- **Une étagère, ⌘S,** où poser des fichiers pris à plusieurs endroits avant de les ranger d'un coup.
+- **Renommage en lot** avec aperçu : recherche, expressions régulières, numérotation, dates.
+- **Tout s'annule**, y compris un remplacement, une fusion ou un renommage en lot. Seule exception : la suppression définitive, qui demande confirmation.
+- **Rien n'est écrasé en silence.** En cas de conflit, Fold demande ; ce qui est remplacé part à la corbeille, si le disque en a une. Une copie n'apparaît qu'une fois complète, et un déplacement entre deux disques n'efface l'original qu'après vérification.
+- **L'état Git** des dossiers suivis, dans la liste et l'en-tête.
+- **Un inspecteur, ⌘I,** avec aperçu, dimensions, durée, provenance et empreinte SHA-256.
+- **Aucun `.DS_Store`** dans vos dossiers : Fold garde ses réglages chez lui.
+
+Et le reste : liste, grille et colonnes, onglets, Coup d'œil, étiquettes, création de zip et extraction de la plupart des archives, terminal, partage, iCloud Drive et autres espaces en ligne.
+
+## Clavier
+
+| Touche | Action |
+| --- | --- |
+| lettres | filtrer le dossier |
+| Espace | Coup d'œil |
+| Retour | renommer, ou ouvrir (au choix dans les réglages) |
+| ⌘↓ ⌘↑ | ouvrir, dossier parent |
+| ← → | replier et déplier un dossier dans la liste |
+| ⌘K, ⌘L | palette, aller à un chemin |
+| ⌘1 ⌘2 ⌘3 | grille, liste, colonnes |
+| ⌘T, ⌘P | nouvel onglet, double panneau |
+| ⌥⌘V | déplacer ici ce qui a été copié |
+| ⇧⌘R | renommer, en lot s'il y a plusieurs éléments |
+| ⌃⌘T | ouvrir le dossier dans le terminal |
+| ⇧⌘. | éléments masqués |
+| ⇧⌘U | carte du disque |
+
+Toutes les commandes sont dans la barre de menus, donc aussi dans la palette.
+
+## Compiler
+
+Ouvrez `Fold.xcodeproj` dans Xcode, puis ⌘R. En ligne de commande :
+
+```sh
+xcodebuild -project Fold.xcodeproj -scheme Fold -configuration Release -derivedDataPath build
+open build/Build/Products/Release/Fold.app
+```
+
+macOS demande une autorisation à la première visite de Bureau, Documents ou Téléchargements. Pour les donner toutes d'un coup, et voir la corbeille : Réglages Système › Confidentialité et sécurité › Accès complet au disque.
+
+## Organisation
+
+- `FoldCore/` : tout ce qui n'a pas d'interface. Lecture des dossiers, tri, recherche, opérations sur les fichiers, archives, Git. C'est la partie testée.
+- `Fold/` : l'application. `Pane` pour un panneau de fichiers, `Window` pour les onglets et la fenêtre, `Overlay` pour la palette et l'étagère, `Operations`, `Inspector`, `Sidebar`, `Settings`.
+- `Fold/App/DebugHarness.swift` : pilote l'application par un petit script pour les essais. Absent de la version finale.
+
+```sh
+swift test --package-path FoldCore
+```
+
+Les essais travaillent dans des dossiers jetables, avec leur propre corbeille. `FOLD_TEST_VOLUME=/Volumes/X` ajoute ceux qui copient d'un disque à l'autre.
